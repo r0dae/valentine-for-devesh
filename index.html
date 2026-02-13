@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Devesh 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: url('PASTE_YOUR_IMAGE_LINK_HERE') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial;
+  text-align: center;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.5);
+  padding: 25px;
+  border-radius: 20px;
+  color: white;
+  width: 85%;
+}
+
+h1 {
+  font-size: 28px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px pink; }
+  to { text-shadow: 0 0 25px red; }
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: pink;
+  color: white;
+  font-size: 16px;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+  <h1>Happy Valentine's Day ❤️</h1>
+  <p>
+  To Devesh,<br><br>
+  You are my safe place and my favorite notification.<br>
+  Forever yours,<br>
+  Roderica 💌
+  </p>
+  <button onclick="startHearts()">Tap Here 💖</button>
+</div>
+
+<script>
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+function startHearts() {
+  setInterval(createHeart, 300);
+}
+</script>
+
+</body>
+</html>
